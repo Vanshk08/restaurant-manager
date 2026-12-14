@@ -9,7 +9,6 @@ import {
   ShoppingBag,
   MessageSquare,
   CheckCircle2,
-  Sparkles,
   Tag,
 } from 'lucide-react';
 import { useRestaurant } from '../context/RestaurantContext';
@@ -488,7 +487,7 @@ export default function NewOrder() {
             <div className="border-t border-b border-stone-100 py-3 max-h-[320px] overflow-y-auto space-y-3">
               {cart.length === 0 ? (
                 <div className="py-8 text-center">
-                  <Sparkles className="w-8 h-8 text-orange-300 mx-auto mb-2" />
+                  <ShoppingBag className="w-8 h-8 text-stone-300 mx-auto mb-2" />
                   <p className="text-xs font-semibold text-stone-600">Your order tray is empty</p>
                   <p className="text-[11px] text-stone-400 mt-0.5">
                     Click the + button on any dish to add it.

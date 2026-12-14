@@ -5,7 +5,7 @@ import {
   Plus,
   ReceiptIndianRupee,
   Clock,
-  Sparkles,
+  RefreshCw,
   CalendarCheck,
   CheckCircle2,
   MapPin,
@@ -276,7 +276,7 @@ export default function Tables() {
                           ? 'Held for booking'
                           : 'Sanitizing table'}
                       </span>
-                      <span className="text-[#FC8019] font-bold">Manage →</span>
+                      <span className="text-[#FC8019] font-bold">Manage</span>
                     </>
                   )}
                 </div>
@@ -329,7 +329,7 @@ export default function Tables() {
                       onClick={() => updateTableStatus(activeTable.id, 'Cleaning')}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-600 text-white text-xs font-bold hover:bg-stone-700 cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5" /> Cleaning
+                      <RefreshCw className="w-3.5 h-3.5" /> Cleaning
                     </button>
                   </>
                 )}

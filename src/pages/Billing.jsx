@@ -11,8 +11,8 @@ import {
   Flame,
   Tag,
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { useRestaurant } from '../context/RestaurantContext';
-import { RESTAURANT_INFO } from '../data/initialData';
 import SearchBar from '../components/common/SearchBar';
 import StatusBadge from '../components/common/StatusBadge';
 import { calculateOrderTotals } from '../utils/calculations';
@@ -20,6 +20,7 @@ import { formatCurrency, formatDateTime } from '../utils/formatters';
 
 export default function Billing() {
   const [searchParams] = useSearchParams();
+  const { restaurantProfile } = useAuth();
   const { orders, processPayment, markPaymentFailed, updateOrderDiscount } = useRestaurant();
 
   const [filterTab, setFilterTab] = useState('Pending'); // Pending | Paid | All
@@ -353,19 +354,19 @@ export default function Billing() {
                     <Flame className="w-5 h-5" />
                   </div>
                   <h3 className="font-display text-2xl font-bold text-stone-900">
-                    {RESTAURANT_INFO.name}
+                    {restaurantProfile.name}
                   </h3>
-                  {RESTAURANT_INFO.subtitle && (
-                    <p className="text-xs font-semibold text-stone-600">{RESTAURANT_INFO.subtitle}</p>
+                  {restaurantProfile.subtitle && (
+                    <p className="text-xs font-semibold text-stone-600">{restaurantProfile.subtitle}</p>
                   )}
-                  {RESTAURANT_INFO.address && (
-                    <p className="text-[11px] text-stone-500 mt-1">{RESTAURANT_INFO.address}</p>
+                  {restaurantProfile.address && (
+                    <p className="text-[11px] text-stone-500 mt-1">{restaurantProfile.address}</p>
                   )}
-                  {(RESTAURANT_INFO.phone || RESTAURANT_INFO.gstin) && (
+                  {(restaurantProfile.phone || restaurantProfile.gstin) && (
                     <p className="text-[11px] text-stone-500">
                       {[
-                        RESTAURANT_INFO.phone ? `Tel: ${RESTAURANT_INFO.phone}` : '',
-                        RESTAURANT_INFO.gstin ? `GSTIN: ${RESTAURANT_INFO.gstin}` : '',
+                        restaurantProfile.phone ? `Tel: ${restaurantProfile.phone}` : '',
+                        restaurantProfile.gstin ? `GSTIN: ${restaurantProfile.gstin}` : '',
                       ]
                         .filter(Boolean)
                         .join(' • ')}
@@ -462,9 +463,11 @@ export default function Billing() {
                 </div>
 
                 <div className="mt-6 text-center text-[11px] text-stone-500">
-                  <p className="font-bold text-stone-800">Thank you for dining with BiteFlow!</p>
+                  <p className="font-bold text-stone-800">
+                    Thank you for dining with {restaurantProfile.name}!
+                  </p>
                   <p className="mt-0.5">
-                    {RESTAURANT_INFO.fssai ? `FSSAI Lic. No: ${RESTAURANT_INFO.fssai} • ` : ''}
+                    {restaurantProfile.fssai ? `FSSAI Lic. No: ${restaurantProfile.fssai} • ` : ''}
                     Visit again soon
                   </p>
                 </div>

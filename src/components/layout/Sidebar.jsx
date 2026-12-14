@@ -239,7 +239,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
         onClose={() => setConfirmReset(false)}
         onConfirm={clearAllData}
         title="Clear All Saved Data?"
-        message="This will permanently remove all orders, tables, menu items, and notifications saved in localStorage."
+        message="This will permanently remove all orders, tables, and menu items saved for your account."
         confirmText="Clear Everything"
         variant="danger"
       />

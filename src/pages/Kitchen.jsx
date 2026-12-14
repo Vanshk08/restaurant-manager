@@ -237,7 +237,7 @@ export default function Kitchen() {
                               </div>
                               {item.notes && (
                                 <p className="mt-1.5 inline-block text-xs font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-lg">
-                                  ★ {item.notes}
+                                  Note: {item.notes}
                                 </p>
                               )}
                             </div>
